@@ -1,120 +1,188 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bot de Bitcoin</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bot de Bitcoin</title><meta name="description" content="Bot de práctica: precios reales de Bitcoin, dinero ficticio.">
+<meta name="theme-color" content="#160d2b"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
 <style>
-:root{--fondo:#170e29;--placa:#211638;--linea:#3b2d59;--tinta:#f5f0ff;--suave:#b9abd6;--acento:#ab9ff2;
---corta:#d98a00;--larga:#3987e5;--bot:#199e70;--fijo:#9085e9}
-*{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:auto;padding:24px 28px 48px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
-header b{font-size:18px;font-weight:600}
-header .hora{color:var(--suave);margin-right:auto}
-button{font:inherit;color:var(--tinta);background:none;border:1px solid var(--linea);border-radius:6px;padding:7px 14px;cursor:pointer}
-button:hover{border-color:var(--acento)}button:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-button:disabled{opacity:.5;cursor:default}
-button.fuerte{background:var(--acento);color:#1b1033;border-color:var(--acento)}
-.aviso{border:1px solid var(--fijo);border-radius:6px;padding:10px 14px;margin-bottom:24px}
-.portada{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.02em;margin:0 0 16px;font-weight:600;text-wrap:balance}
-.portada p{margin:0;max-width:52ch;color:var(--suave);font-size:17px}
-.cuentas{border-top:1px solid var(--linea)}
-.cuentas div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--linea)}
-.cuentas span{color:var(--suave)}.cuentas strong{font-size:20px;font-weight:600;text-align:right}
-.cuentas .grande strong{font-size:32px;line-height:1.2}.cuentas small{font-size:15px;color:var(--suave);font-weight:400;margin-left:8px;white-space:nowrap}
-.grafica{background:var(--placa);border-radius:10px;padding:18px 20px 12px;margin-bottom:36px}
-.barra{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-bottom:10px}
-.grupo{display:flex;gap:4px;flex-wrap:wrap}
-.grupo button{border-color:transparent;color:var(--suave);padding:5px 11px}
-.grupo button[aria-pressed=true]{color:var(--tinta);background:var(--linea)}
-.nota{color:var(--suave);margin:0 0 8px;font-size:15px;max-width:80ch}
-.leyenda{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--suave);margin-bottom:4px}
-.leyenda i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
-.leyenda i.zona{height:12px;opacity:.35}
-.lienzo{position:relative}svg{display:block;width:100%;height:380px;touch-action:pan-y}
-svg text{fill:var(--suave);font:13px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
-.globo{position:absolute;pointer-events:none;top:8px;background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:8px 12px;font-size:14px;white-space:nowrap}
-.globo div{display:flex;justify-content:space-between;gap:18px}.globo span{color:var(--suave)}
-.globo i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle}
-.vacio{height:380px;display:grid;place-content:center;text-align:center;color:var(--suave);padding:20px}
-.abajo{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
-h2{font-size:20px;font-weight:600;margin:0 0 10px}
-table{width:100%;border-collapse:collapse}th{font-weight:400;color:var(--suave);text-align:right;font-size:14px}
-th,td{padding:8px 0 8px 14px;border-bottom:1px solid var(--linea);text-align:right}
-th:first-child,td:first-child{text-align:left;padding-left:0}
-.tabla{overflow-x:auto}.abajo p{margin:0 0 10px;color:var(--suave);max-width:60ch}
-details{margin:6px 0 4px;color:var(--suave);font-size:14px}details .tabla{max-height:260px;overflow:auto;color:var(--tinta)}
-@media(max-width:820px){.portada,.abajo{grid-template-columns:1fr;gap:28px}main{padding:18px 16px 40px}svg,.vacio{height:300px}}
+@font-face{font-family:Archivo;src:url(letra.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--fondo:#160d2b;--placa:#211638;--alza:#2e2050;--linea:#3b2d5c;--tinta:#f6f2ff;--suave:#bcaedb;--acento:#ab9ff2;
+--corta:#d98a00;--larga:#3987e5;--bot:#199e70;--botclaro:#4fd3a3;--fijo:#9085e9;--mal:#f08bab}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:auto;padding:20px max(24px,env(safe-area-inset-left)) 56px}
+h1,h2,p,dl,dd{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:4px}
+header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-bottom:20px}
+header svg{width:30px;height:30px;flex:none}header b{font-size:18px;font-weight:650;margin-right:auto}
+.vivo{display:flex;align-items:center;gap:8px;color:var(--suave);font-size:15px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:var(--suave)}.vivo.si i{background:var(--botclaro)}
+.aviso{background:var(--alza);border-left:3px solid var(--mal);padding:10px 14px;margin-bottom:18px}
+/* La señal: la pieza principal */
+.senal{background:var(--placa);border-radius:18px;overflow:hidden;margin-bottom:28px}
+.senal .texto{display:grid;grid-template-columns:1fr auto;gap:12px 40px;align-items:end;padding:32px 34px 6px}
+h1{font-size:clamp(36px,6.4vw,84px);font-weight:760;font-stretch:118%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
+.precio{text-align:right}.precio span{color:var(--suave);font-size:15px}
+.precio strong{display:block;font-size:clamp(26px,3vw,38px);font-weight:650;line-height:1.15;letter-spacing:-.01em;transition:color .5s}
+.precio strong.sube{color:var(--botclaro);transition:none}.precio strong.baja{color:var(--mal);transition:none}
+.senal .frase{grid-column:1/-1;color:var(--suave);font-size:18px;max-width:62ch}
+.frase b{color:var(--tinta);font-weight:650}
+.marco{position:relative}.marco svg{display:block;width:100%;touch-action:pan-y}
+#cruce svg{height:230px}#grande svg{height:400px}
+svg text{fill:var(--suave);font:13px Archivo,"Segoe UI",sans-serif}
+.cuentas{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-bottom:44px}
+.cuentas div{padding:4px 28px;border-left:1px solid var(--linea)}.cuentas div:first-child{padding-left:0;border:0}
+.cuentas dt{color:var(--suave)}.cuentas dd{font-size:28px;font-weight:620;line-height:1.25;letter-spacing:-.01em}
+.cuentas div:first-child dd{font-size:44px;font-weight:700;line-height:1.1}
+.cuentas small{display:block;font-size:15px;font-weight:400;color:var(--suave);letter-spacing:0}
+section.bloque{margin-bottom:48px}
+h2{font-size:26px;font-weight:680;font-stretch:110%;letter-spacing:-.01em;margin-bottom:12px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-bottom:14px}
+.grupo{display:flex;background:var(--placa);border-radius:9px;padding:3px}
+.grupo button{border:0;background:none;color:var(--suave);padding:7px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.grupo button:hover{color:var(--tinta)}.grupo button[aria-pressed=true]{background:var(--alza);color:var(--tinta)}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--suave);font-size:15px;margin-bottom:8px}
+.leyenda i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.leyenda i.zona{height:12px;opacity:.4}.leyenda i.tri{width:0;height:0;background:none!important;border:5px solid transparent;border-top:0;border-bottom:9px solid}.leyenda i.inv{transform:rotate(180deg)}
+.globo{position:absolute;top:6px;pointer-events:none;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;padding:9px 13px;font-size:14px;white-space:nowrap;z-index:2}
+.globo div{display:flex;justify-content:space-between;gap:20px}.globo span{color:var(--suave)}.globo i{display:inline-block;width:10px;height:3px;margin-right:7px;vertical-align:middle}
+.vacio{min-height:220px;display:grid;place-content:center;text-align:center;color:var(--suave);background:var(--placa);border-radius:12px;padding:24px}
+.nota{color:var(--suave);max-width:72ch}
+.dinero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 14px}.dinero input{accent-color:var(--acento);width:min(320px,100%);height:28px;cursor:pointer}.dinero output{font-weight:650;font-size:20px;min-width:90px}
+.duelo{width:100%;border-collapse:collapse;margin:14px 0 10px}
+th{font-weight:400;color:var(--suave);font-size:15px;text-align:right}th,td{padding:10px 0 10px 18px;border-bottom:1px solid var(--linea);text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:0}td b{font-weight:650}
+.rueda{overflow-x:auto}.dos{display:grid;grid-template-columns:1.5fr 1fr;gap:52px;align-items:start}
+.bien{color:var(--botclaro)}.mal{color:var(--mal)}
+.trades{display:grid;gap:0}.trade{display:grid;grid-template-columns:minmax(150px,1fr) 2fr 84px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linea)}
+.trade time{color:var(--suave);font-size:15px}.trade>b{text-align:right;font-weight:650}
+.via{position:relative;height:12px}.via::before{content:"";position:absolute;left:var(--cero);top:-5px;bottom:-5px;width:1px;background:var(--suave);opacity:.55}
+.via i{position:absolute;top:0;bottom:0;border-radius:3px;min-width:2px}
+details{margin-top:12px;color:var(--suave)}summary{cursor:pointer;width:max-content;max-width:100%}details .rueda{max-height:300px;overflow:auto;color:var(--tinta)}
+footer{border-top:1px solid var(--linea);padding-top:18px;color:var(--suave);font-size:15px}footer a{color:var(--acento)}
+@media(max-width:820px){main{padding:14px 16px 40px}.senal{border-radius:14px}.senal .texto{grid-template-columns:1fr;padding:22px 18px 4px}.precio{text-align:left;grid-row:3}.senal .frase{font-size:16px}
+#cruce svg{height:180px}#grande svg{height:310px}.cuentas{grid-template-columns:1fr 1fr;gap:18px 0}.cuentas div{padding:0 0 0 16px}.cuentas div:first-child{grid-column:1/-1}.cuentas div:nth-child(2){padding:0 12px 0 0;border:0}h2{font-size:23px;line-height:1.2}.dinero{gap:4px 14px}.dinero label{width:100%}.dinero input{flex:1;width:auto}.cuentas dd{font-size:23px}
+.grupo{width:100%}.grupo button{flex:1;padding:8px 6px;font-size:15px}.dos{grid-template-columns:1fr;gap:40px}.trade{grid-template-columns:1fr 74px;gap:4px 12px}.trade .via{grid-column:1/-1;grid-row:2}th,td{padding-left:10px}.duelo{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.precio strong{transition:none}}
 [hidden]{display:none!important}
 </style></head><body><main>
-<header><b>Bot de Bitcoin</b><span class="hora" id="hora">Cargando precios…</span>
-<button class="fuerte" id="revisar">Actualizar</button></header>
+<header><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8C11 8 17 24 28 24" fill="none" stroke="#3987e5" stroke-width="3.4" stroke-linecap="round"/><path d="M2 23C11 23 17 6 28 6" fill="none" stroke="#d98a00" stroke-width="3.4" stroke-linecap="round"/></svg><b>Bot de Bitcoin</b>
+<span class="vivo" id="vivo"><i></i><span>Conectando…</span></span></header>
 <div class="aviso" id="aviso" role="status" hidden></div>
 <div id="todo" hidden>
-<section class="portada"><div><h1 id="titulo"></h1><p id="explica"></p></div>
-<div class="cuentas" id="cuentas"></div></section>
-<section class="grafica"><div class="barra"><div class="grupo" id="vistas"></div><div class="grupo" id="rangos"></div></div>
-<p class="nota" id="nota"></p><div class="leyenda" id="leyenda"></div>
-<div class="lienzo" id="lienzo"></div><details id="detalle"><summary>Ver los datos en una tabla</summary><div class="tabla" id="tabla"></div></details></section>
-<section class="abajo"><div><h2>Operaciones ficticias</h2><div id="ops"></div></div>
-<div><h2>Cómo decide</h2><p id="regla"></p><p>El dinero es ficticio. El bot solo lee precios públicos de Kraken y no puede tocar tu wallet ni tu bróker.</p></div></section>
+<section class="senal" aria-label="Señal del bot"><div class="texto"><h1 id="titulo"></h1><div class="precio"><span id="ptexto">Bitcoin ahora</span><strong id="precio"></strong><span id="pcambio"></span></div><p class="frase" id="frase"></p></div><div class="marco" id="cruce"></div></section>
+<dl class="cuentas" id="cuentas"></dl>
+<section class="bloque"><h2 id="gtitulo"></h2><div class="barra"><div class="grupo" id="vistas" role="group" aria-label="Qué ver"></div><div class="grupo" id="rangos" role="group" aria-label="Periodo"></div></div>
+<div id="sim"><div class="dinero"><label for="euros">Si hubieras empezado con</label><input type="range" id="euros" min="100" max="10000" step="100" value="1000"><output id="eurosv" for="euros"></output></div></div>
+<div class="leyenda" id="leyenda"></div><div class="marco" id="grande"></div><div id="resumen"></div>
+<details id="detalle"><summary>Ver los datos en una tabla</summary><div class="rueda" id="tabla"></div></details></section>
+<div class="dos"><section class="bloque"><h2>Cada compra de la simulación</h2><p class="nota" id="tnota"></p><div class="trades" id="trades"></div></section>
+<div><section class="bloque"><h2>Operaciones del bot</h2><div id="ops"></div></section>
+<section class="bloque"><h2>Cómo decide</h2><p class="nota" id="regla"></p></section></div></div>
+<footer><p>Dinero ficticio y precios reales de Kraken. Es un proyecto para aprender, no una recomendación de inversión. <a id="codigo" href="#">Ver el código</a></p></footer>
 </div></main>
 <script>
-const $=id=>document.getElementById(id);
-const eur=(n,d=2)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(n);
-const pct=n=>{const r=Math.round(n*10000)/100;return (r>0?'+':'')+new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}).format(r||0)+' %'};
-const dia=(f,o={day:'numeric',month:'short',year:'numeric'})=>new Date(f.length>10?f:f+'T12:00').toLocaleDateString('es-ES',o);
-const hora=f=>new Date(f).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null,vista='precio',rango=365;
-const VISTAS={precio:'Precio y señal',simulacion:'Simulación del pasado',cartera:'Mi cartera'};
-const RANGOS={90:'3 meses',365:'1 año',9999:'Todo'};
-function botones(id,op,actual,fn){$(id).innerHTML='';for(const[k,t]of Object.entries(op)){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(k)===String(actual));b.onclick=()=>fn(k);$(id).append(b)}}
-function series(){
- if(vista==='precio')return{filas:D.dias.slice(-rango),s:[['p','Precio al cierre','#f5f0ff'],['corta',`Media de ${D.n_corta} días`,'var(--corta)'],['larga',`Media de ${D.n_larga} días`,'var(--larga)']],zona:true,
-  nota:'La franja verde marca los días en los que la regla tenía Bitcoin.'};
- if(vista==='simulacion'){const u=D.dias.at(-1);return{filas:D.dias.slice(-rango),s:[['bot','Bot','var(--bot)'],['fijo','Comprar y no tocar','var(--fijo)']],
-  nota:`Con ${eur(D.simulado,0)} ficticios desde el ${dia(D.dias[0].f)}, el bot tendría ${eur(u.bot)} (${pct(u.bot/D.simulado-1)}) y comprar y no tocar, ${eur(u.fijo)} (${pct(u.fijo/D.simulado-1)}). El pasado no garantiza el futuro.`}}
- return{filas:D.historial.map(h=>({f:h.fecha,bot:+h.bot,fijo:+h.fijo})),s:[['bot','Bot','var(--bot)'],['fijo','Comprar y no tocar','var(--fijo)']],nota:`Tu cartera ficticia desde el ${dia(D.inicio)}.`}}
-function pintar(){
- botones('vistas',VISTAS,vista,k=>{vista=k;pintar()});botones('rangos',RANGOS,rango,k=>{rango=+k;pintar()});$('rangos').hidden=vista==='cartera';
- const{filas,s,zona,nota}=series(),L=$('lienzo');$('nota').textContent=nota;
- $('leyenda').innerHTML=s.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')+(zona?'<span><i class="zona" style="background:var(--bot)"></i>Con Bitcoin</span>':'');
- $('detalle').hidden=filas.length<2;
- if(filas.length<2){L.innerHTML='<div class="vacio">Aún no hay recorrido que dibujar.<br>El bot guarda un punto cuando revisa el precio.</div>';return}
- const W=L.clientWidth||900,H=innerWidth<=820?300:380,m={i:66,d:12,a:12,b:28},n=filas.length;
- const v=filas.flatMap(f=>s.map(x=>f[x[0]]));let lo=Math.min(...v),hi=Math.max(...v);const h=(hi-lo)*.06||hi*.01||1;lo=Math.max(0,lo-h);hi+=h;
+const $=id=>document.getElementById(id),NF=(d,o={})=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always',...o});
+const eur=(n,d=2)=>NF(d,{style:'currency',currency:'EUR'}).format(n);
+const pct=(n,d=2)=>{const r=+(n*100).toFixed(d)||0;return(r>0?'+':r<0?'−':'')+NF(d).format(Math.abs(r))+' %'};
+const fecha=f=>new Date(f.length>10?f:f+'T12:00'),dia=(f,o={day:'numeric',month:'short',year:'numeric'})=>fecha(f).toLocaleDateString('es-ES',o),hora=f=>new Date(f).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const tono=n=>n>0?'bien':n<0?'mal':'';
+const U=location.hostname.split('.')[0],R=location.pathname.split('/')[1],WEB=location.hostname.endsWith('.github.io');
+const ORIGEN=WEB?`https://raw.githubusercontent.com/${U}/${R}/main/datos.json`:'datos.json';
+if(WEB)$('codigo').href=`https://github.com/${U}/${R}`;
+let D=null,T=[],vivo=null,vista='precio',rango=365,dinero=1000;
+const VISTAS={precio:'Precio',simulacion:'Simulación',cartera:'Mi cartera'},TITULO={precio:'Cuándo compra y cuándo vende',simulacion:'Qué habría pasado',cartera:'Cómo va tu cartera'},RANGOS={30:'1 mes',90:'3 meses',365:'1 año',9999:'Todo'};
+
+function operaciones(d){ // compras y ventas de la simulación, con costes incluidos
+ const r=[];let a=null;d.dias.forEach((x,i)=>{const antes=i?d.dias[i-1]:null;
+  if(x.dentro&&!a)a={i,de:x.f,base:antes?antes.bot:d.simulado};
+  else if(!x.dentro&&a){r.push({...a,fin:i,hasta:x.f,r:x.bot/a.base-1});a=null}});
+ if(a){const u=d.dias.at(-1);r.push({...a,fin:d.dias.length-1,hasta:null,r:u.bot/a.base-1})}return r}
+function caida(v){let m=v[0],c=0;for(const x of v){m=Math.max(m,x);c=Math.min(c,x/m-1)}return c}
+function camino(p){return p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}
+
+/* Gráfica común: cursor con ratón, dedo o flechas */
+function cursor(caja,n,X,pintar){const svg=caja.querySelector('svg'),g=caja.querySelector('.cur'),globo=caja.querySelector('.globo');let k=n-1;
+ const ver=i=>{k=Math.max(0,Math.min(n-1,i));const x=X(k),r=pintar(k,x);g.innerHTML=r.marca;globo.innerHTML=r.texto;globo.hidden=false;const W=caja.clientWidth;globo.style.left=Math.max(4,Math.min(W-globo.offsetWidth-4,x>W/2?x-globo.offsetWidth-14:x+14))+'px'};
+ const fuera=()=>{g.innerHTML='';globo.hidden=true},mover=e=>{const r=svg.getBoundingClientRect();ver(Math.round((e.clientX-r.left-X(0))/(X(n-1)-X(0))*(n-1)))};
+ svg.onpointermove=mover;svg.onpointerdown=mover;svg.onpointerleave=fuera;svg.onblur=fuera;
+ svg.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1,PageUp:-30,PageDown:30}[e.key];if(s){e.preventDefault();ver(k+s)}}}
+
+function pintarCruce(){ // distancia entre las dos medias: por encima de cero, tiene Bitcoin
+ const d=D.dias.slice(-365),n=d.length,v=d.map(x=>x.corta/x.larga-1),C=$('cruce'),W=C.clientWidth,H=innerWidth<=820?180:230,movil=W<600,a=30,b=28;
+ const hi=Math.max(...v,.03)*1.12,lo=Math.min(...v,-.03)*1.12,der=movil?18:34,X=i=>i*(W-der)/(n-1),Y=y=>a+(hi-y)*(H-a-b)/(hi-lo),z=Y(0),p=v.map((y,i)=>[X(i),Y(y)]);
+ const area=camino(p)+`L${X(n-1)} ${z}L0 ${z}Z`,ult=p[n-1];let ejes='';
+ const k=movil?3:6;for(let j=0;j<k;j++){const i=Math.round((j+.5)*(n-1)/k);ejes+=`<text x="${X(i)}" y="${H-9}" text-anchor="middle">${dia(d[i].f,{month:'short',year:'numeric'})}</text>`}
+ const pad=movil?18:34;
+ C.innerHTML=`<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Distancia entre la media de ${D.n_corta} días y la de ${D.n_larga} durante el último año. Ahora, ${pct(v[n-1])}.">
+ <defs><clipPath id="ca"><rect width="${W}" height="${z}"/></clipPath><clipPath id="cb"><rect y="${z}" width="${W}" height="${H-z}"/></clipPath></defs>
+ <path d="${area}" fill="var(--bot)" opacity=".42" clip-path="url(#ca)"/><path d="${area}" fill="#7d6bb0" opacity=".3" clip-path="url(#cb)"/>
+ <path d="${camino(p)}" fill="none" stroke="var(--botclaro)" stroke-width="2.5" clip-path="url(#ca)"/><path d="${camino(p)}" fill="none" stroke="var(--suave)" stroke-width="2.5" clip-path="url(#cb)"/>
+ <line x2="${W}" y1="${z}" y2="${z}" stroke="var(--tinta)" opacity=".55"/>
+ <text x="${pad}" y="18">Arriba de la línea: con Bitcoin</text><text x="${pad}" y="${H-b-4}">Debajo: en euros</text>
+ <circle cx="${ult[0]}" cy="${ult[1]}" r="6" fill="var(--tinta)" stroke="var(--placa)" stroke-width="3"/>${ejes}<g class="cur"></g></svg><div class="globo" hidden></div>`;
+ cursor(C,n,X,(i,x)=>({marca:`<line x1="${x}" x2="${x}" y1="${a-8}" y2="${H-b}" stroke="var(--suave)"/><circle cx="${x}" cy="${p[i][1]}" r="5" fill="var(--tinta)" stroke="var(--placa)" stroke-width="2"/>`,texto:`<b>${dia(d[i].f)}</b><div><span>Media corta sobre larga</span>${pct(v[i])}</div><div><span>El bot</span>${d[i].dentro?'con Bitcoin':'en euros'}</div>`}))}
+
+function filasVista(){
+ if(vista==='precio')return{f:D.dias.slice(-rango),s:[['p','Precio','#f6f2ff'],['corta',`Media de ${D.n_corta} días`,'var(--corta)'],['larga',`Media de ${D.n_larga} días`,'var(--larga)']]};
+ const s=[['bot','Bot','var(--bot)'],['fijo','Comprar y no tocar','var(--fijo)']];
+ if(vista==='cartera')return{f:D.historial.map(h=>({f:h.fecha,bot:+h.bot,fijo:+h.fijo})),s};
+ const d=D.dias.slice(-rango),todo=d.length===D.dias.length,b=todo?D.simulado:d[0].bot,h=todo?D.simulado:d[0].fijo;
+ return{f:d.map(x=>({...x,bot:x.bot/b*dinero,fijo:x.fijo/h*dinero})),s}}
+function botones(id,o,act,fn){$(id).innerHTML='';for(const[k,t]of Object.entries(o)){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(k)===String(act));b.onclick=()=>{fn(k);$(id).querySelector('[aria-pressed=true]').focus({preventScroll:true})};$(id).append(b)}}
+function pintarGrande(){
+ botones('vistas',VISTAS,vista,k=>{vista=k;pintarGrande()});botones('rangos',RANGOS,rango,k=>{rango=+k;pintarGrande()});
+ $('rangos').hidden=vista==='cartera';$('sim').hidden=vista!=='simulacion';$('gtitulo').textContent=TITULO[vista];$('eurosv').textContent=eur(dinero,0);
+ const{f,s}=filasVista(),L=$('grande'),n=f.length;
+ $('leyenda').innerHTML=s.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')+(vista==='precio'?'<span><i class="zona" style="background:var(--bot)"></i>Con Bitcoin</span><span><i class="tri" style="border-bottom-color:var(--botclaro)"></i>Compra</span><span><i class="tri inv" style="border-bottom-color:var(--mal)"></i>Venta</span>':'');
+ $('leyenda').hidden=$('detalle').hidden=n<2;$('resumen').innerHTML='';
+ if(n<2){L.innerHTML='<div class="vacio"><p>Tu cartera acaba de empezar.<br>Aquí se irá dibujando con cada revisión del bot.</p></div>';return}
+ const W=L.clientWidth,H=innerWidth<=820?310:400,movil=W<600,m={i:movil?70:74,d:14,a:14,b:30},v=f.flatMap(q=>s.map(x=>q[x[0]]));
+ let lo=Math.min(...v),hi=Math.max(...v);const h=(hi-lo)*.07||hi*.01||1;lo=Math.max(0,lo-h);hi+=h;
  const X=i=>m.i+i*(W-m.i-m.d)/(n-1),Y=y=>m.a+(hi-y)*(H-m.a-m.b)/(hi-lo);
- const bruto=(hi-lo)/4,p10=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=bruto);
- let g='';
- if(zona){let a=null;filas.forEach((f,i)=>{if(f.dentro&&a===null)a=i;if(a!==null&&(!f.dentro||i===n-1)){const x0=X(Math.max(0,a-.5)),x1=X(f.dentro?i:i-.5);g+=`<rect x="${x0}" y="${m.a}" width="${Math.max(1,x1-x0)}" height="${H-m.a-m.b}" fill="var(--bot)" opacity=".16"/>`;a=null}})}
- for(let y=Math.ceil(lo/paso)*paso;y<=hi;y+=paso)g+=`<line x1="${m.i}" x2="${W-m.d}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--linea)"/><text x="${m.i-8}" y="${Y(y)+4}" text-anchor="end">${eur(y,paso<1?2:0)}</text>`;
- const k=Math.min(W<600?3:6,n);for(let j=0;j<k;j++){const i=Math.round(j*(n-1)/(k-1)),f=filas[i].f;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="${j?j===k-1?'end':'middle':'start'}">${vista==='cartera'?dia(f,{day:'numeric',month:'short'}):dia(f,{month:'short',year:'numeric'})}</text>`}
- for(const x of s)g+=`<path d="${filas.map((f,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(f[x[0]]).toFixed(1)).join('')}" fill="none" stroke="${x[2]}" stroke-width="${x[0]==='p'?1.4:2}" stroke-linejoin="round" ${x[0]==='p'?'opacity=".75"':''}/>`;
- L.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${VISTAS[vista]}">${g}<g id="cursor"></g></svg><div class="globo" id="globo" hidden></div>`;
- const svg=L.firstChild,G=$('globo');
- svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-m.i)/(W-m.i-m.d)*(n-1)))),f=filas[i],x=X(i);
-  $('cursor').innerHTML=`<line x1="${x}" x2="${x}" y1="${m.a}" y2="${H-m.b}" stroke="var(--suave)"/>`+s.map(q=>`<circle cx="${x}" cy="${Y(f[q[0]])}" r="4.5" fill="${q[2]}" stroke="var(--placa)" stroke-width="2"/>`).join('');
-  G.hidden=false;G.innerHTML=`<b>${dia(f.f)}${f.f.length>10?', '+hora(f.f):''}</b>`+s.map(q=>`<div><span><i style="background:${q[2]}"></i>${q[1]}</span>${eur(f[q[0]])}</div>`).join('');
-  G.style.left=(x>W/2?x-G.offsetWidth-14:x+14)+'px'};
- svg.onpointerleave=()=>{G.hidden=true;$('cursor').innerHTML=''};
- $('tabla').innerHTML='<table><tr><th>Fecha</th>'+s.map(x=>`<th>${x[1]}</th>`).join('')+'</tr>'+filas.slice().reverse().map(f=>`<tr><td>${dia(f.f)}${f.f.length>10?', '+hora(f.f):''}</td>`+s.map(x=>`<td>${eur(f[x[0]])}</td>`).join('')+'</tr>').join('')+'</table>'}
-function mostrar(){
- $('todo').hidden=false;$('hora').textContent=`Última revisión: ${dia(D.hora,{day:'numeric',month:'short'})}, ${hora(D.hora)}`;
- const dif=Math.abs(D.corta/D.larga-1);
- $('titulo').textContent=D.dentro?'Con Bitcoin en cartera':'Esperando en euros';
- $('explica').textContent=D.dentro?`Venderá cuando la media de ${D.n_corta} días baje de la de ${D.n_larga}. Ahora está un ${pct(dif).replace('+','')} por encima.`:`Comprará cuando la media de ${D.n_corta} días supere a la de ${D.n_larga}. Ahora está un ${pct(dif).replace('+','')} por debajo.`;
- const fila=(t,v,x='',c='')=>`<div class="${c}"><span>${t}</span><strong>${v}<small>${x}</small></strong></div>`;
- $('cuentas').innerHTML=fila('Cartera ficticia',eur(D.valor),pct(D.valor/D.inicial-1),'grande')+fila('Comprar y no tocar',eur(D.fijo),pct(D.fijo/D.inicial-1))+fila('Bitcoin en la última revisión',eur(D.precio),pct(D.precio/D.ayer-1)+' ese día');
- $('regla').textContent=`Compara el precio medio de los últimos ${D.n_corta} días con el de los últimos ${D.n_larga}. Si el corto va por encima, tiene Bitcoin; si no, espera en euros. Cada operación descuenta un ${pct(D.coste).replace('+','')} de costes supuestos.`;
- $('ops').innerHTML=D.operaciones.length?'<div class="tabla"><table><tr><th>Fecha</th><th>Operación</th><th>Precio</th><th>Importe</th></tr>'+D.operaciones.map(o=>`<tr><td>${dia(o.fecha)}, ${hora(o.fecha)}</td><td>${o.accion==='COMPRA'?'Compra':'Venta'}</td><td>${eur(+o.precio_eur)}</td><td>${eur(+o.euros)}</td></tr>`).join('')+'</table></div>':'<p>Todavía no ha comprado ni vendido. Es normal que pasen semanas sin operaciones, porque la regla cambia poco.</p>';
- pintar()}
+ const br=(hi-lo)/(movil?4:5),q=10**Math.floor(Math.log10(br)),paso=[1,2,2.5,5,10].map(k=>k*q).find(k=>k>=br-1e-9);let g='';
+ if(vista==='precio'){const ini=D.dias.length-n;for(const t of T){const a=Math.max(0,t.i-ini),b=t.fin-ini;if(b<0)continue;g+=`<rect x="${X(a)}" y="${m.a}" width="${Math.max(1,X(b)-X(a))}" height="${H-m.a-m.b}" fill="var(--bot)" opacity=".15"/>`}}
+ for(let y=Math.ceil(lo/paso)*paso;y<=hi;y+=paso)g+=`<line x1="${m.i}" x2="${W-m.d}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--linea)"/><text x="${m.i-10}" y="${Y(y)+4}" text-anchor="end">${eur(y,paso<1?2:0)}</text>`;
+ const k=Math.min(movil?3:6,n),corto=vista!=='cartera'&&n>120?{month:'short',year:'numeric'}:{day:'numeric',month:'short'};for(let j=0;j<k;j++){const i=Math.round(j*(n-1)/(k-1));g+=`<text x="${X(i)}" y="${H-8}" text-anchor="${j?j===k-1?'end':'middle':'start'}">${dia(f[i].f,corto)}</text>`}
+ if(vista==='simulacion'&&dinero>lo&&dinero<hi)g+=`<line x1="${m.i}" x2="${W-m.d}" y1="${Y(dinero)}" y2="${Y(dinero)}" stroke="var(--suave)" stroke-dasharray="4 5"/>`;
+ for(const x of s)g+=`<path d="${camino(f.map((r,i)=>[X(i),Y(r[x[0]])]))}" fill="none" stroke="${x[2]}" stroke-width="${x[0]==='p'?1.5:2.2}" stroke-linejoin="round"${x[0]==='p'?' opacity=".8"':''}/>`;
+ if(vista==='precio'){const ini=D.dias.length-n,tri=(i,sube)=>{if(i<0||i>=n)return'';const x=X(i),y=Y(f[i].p),o=sube?16:-16,z=sube?-9:9;return`<path d="M${x} ${y+o+z/2}l6 ${-z}h-12z" fill="${sube?'var(--botclaro)':'var(--mal)'}" stroke="var(--fondo)" stroke-width="1.5"/>`};for(const t of T){g+=tri(t.i-ini,true);if(t.hasta)g+=tri(t.fin-ini,false)}}
+ L.innerHTML=`<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${TITULO[vista]}">${g}<g class="cur"></g></svg><div class="globo" hidden></div>`;
+ cursor(L,n,X,(i,x)=>({marca:`<line x1="${x}" x2="${x}" y1="${m.a}" y2="${H-m.b}" stroke="var(--suave)"/>`+s.map(z=>`<circle cx="${x}" cy="${Y(f[i][z[0]])}" r="4.5" fill="${z[2]}" stroke="var(--fondo)" stroke-width="2"/>`).join(''),texto:`<b>${dia(f[i].f)}${f[i].f.length>10?', '+hora(f[i].f):''}</b>`+s.map(z=>`<div><span><i style="background:${z[2]}"></i>${z[1]}</span>${eur(f[i][z[0]])}</div>`).join('')}));
+ if(vista==='simulacion'){const u=f[n-1],b=f.map(r=>r.bot),c=f.map(r=>r.fijo),fila=(t,x,y)=>`<tr><td>${t}</td><td>${x}</td><td>${y}</td></tr>`,r=z=>`<span class="${tono(z)}">${pct(z,1)}</span>`;
+  $('resumen').innerHTML=`<table class="duelo"><tr><th></th><th>Bot</th><th>Comprar y no tocar</th></tr>${fila('Dinero final',`<b>${eur(u.bot)}</b>`,`<b>${eur(u.fijo)}</b>`)}${fila('Resultado',r(u.bot/dinero-1),r(u.fijo/dinero-1))}${fila('Peor caída',pct(caida([dinero,...b]),1),pct(caida([dinero,...c]),1))}</table><p class="nota">Del ${dia(f[0].f)} al ${dia(u.f)}, con costes incluidos. Que algo funcionara en el pasado no significa que vaya a repetirse.</p>`}
+ $('tabla').innerHTML='<table class="duelo"><tr><th>Fecha</th>'+s.map(x=>`<th>${x[1]}</th>`).join('')+'</tr>'+f.slice().reverse().map(r=>`<tr><td>${dia(r.f)}${r.f.length>10?', '+hora(r.f):''}</td>`+s.map(x=>`<td>${eur(r[x[0]])}</td>`).join('')+'</tr>').join('')+'</table>'}
+
+function pintarVivo(){
+ const p=vivo?vivo.p:D.precio,val=D.euros+D.btc*p,fijo=D.fijo/D.precio*p,uds=D.btc;
+ $('ptexto').textContent=vivo?'Bitcoin en directo':`Bitcoin a las ${hora(D.hora)}`;$('precio').textContent=eur(p);$('pcambio').innerHTML=vivo?`<span class="${tono(vivo.c)}">${pct(vivo.c/100)}</span> en 24 horas`:`<span class="${tono(p/D.ayer-1)}">${pct(p/D.ayer-1)}</span> desde el último cierre`;
+ const dif=val-fijo;
+ $('cuentas').innerHTML=`<div><dt>Tu cartera ficticia</dt><dd>${eur(val)}<small>${pct(val/D.inicial-1)} desde el ${dia(D.inicio,{day:'numeric',month:'long'})}</small></dd></div><div><dt>Comprar y no tocar</dt><dd>${eur(fijo)}<small>${Math.abs(dif)<.005?'Igual que el bot':`El bot va ${eur(Math.abs(dif))} por ${dif>0?'delante':'detrás'}`}</small></dd></div><div><dt>Ahora tiene</dt><dd>${uds>0?NF(5).format(uds)+' BTC':eur(D.euros,0)}<small>${uds>0?'Todo en Bitcoin':'Todo en euros'}</small></dd></div>`;
+ document.title=`${eur(p,0)} | Bot de Bitcoin`}
+function proxima(){const a=new Date(),b=new Date(a);b.setUTCMinutes(23,0,0);while(b<=a||b.getUTCHours()%3)b.setUTCHours(b.getUTCHours()+1);return b.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}
+function mostrar(){$('todo').hidden=false;T=operaciones(D);const s=D.corta/D.larga-1;
+ $('titulo').textContent=D.dentro?'Con Bitcoin':'Esperando en euros';
+ $('frase').innerHTML=D.dentro?`Venderá cuando la línea baje de cero. Está <b>un ${pct(Math.abs(s)).slice(1)} por encima</b>.`:`Comprará cuando la línea suba de cero. Está <b>un ${pct(Math.abs(s)).slice(1)} por debajo</b>.`;
+ $('frase').innerHTML+=` Última revisión: ${dia(D.hora,{day:'numeric',month:'short'})}, ${hora(D.hora)}. La próxima, hacia las ${proxima()}.`;
+ $('regla').textContent=`Compara el precio medio de los últimos ${D.n_corta} días con el de los últimos ${D.n_larga}. Si el corto va por encima, tiene Bitcoin. Si no, espera en euros. Revisa el precio unas ocho veces al día, y a cada operación le descuenta un ${NF(2).format(D.coste*100)} % de costes supuestos.`;
+ $('ops').innerHTML=D.operaciones.length?'<div class="rueda"><table class="duelo"><tr><th>Fecha</th><th>Operación</th><th>Precio</th><th>Importe</th></tr>'+D.operaciones.map(o=>`<tr><td>${dia(o.fecha)}</td><td>${o.accion==='COMPRA'?'Compra':'Venta'}</td><td>${eur(+o.precio_eur,0)}</td><td>${eur(+o.euros)}</td></tr>`).join('')+'</table></div>':'<p class="nota">Aún no ha comprado ni vendido. Puede pasar semanas así, porque la señal cambia poco.</p>';
+ const g=T.filter(t=>t.r>0).length,mx=Math.max(0,...T.map(t=>t.r)),mn=Math.min(0,...T.map(t=>t.r)),an=mx-mn||1,cero=-mn/an*100;
+ $('tnota').textContent=T.length?`${g} de ${T.length} acabaron en positivo. Una regla así suele fallar a menudo y depende de unas pocas subidas grandes.`:'La regla no compró en este periodo.';
+ $('trades').innerHTML=T.slice().reverse().map(t=>`<div class="trade"><time>${dia(t.de,{day:'numeric',month:'short',year:'2-digit'})} – ${t.hasta?dia(t.hasta,{day:'numeric',month:'short',year:'2-digit'}):'ahora'}</time><div class="via" style="--cero:${cero}%"><i style="left:${t.r<0?cero+t.r/an*100:cero}%;width:${Math.abs(t.r)/an*100}%;background:${t.r<0?'var(--mal)':'var(--bot)'}"></i></div><b class="${tono(t.r)}">${pct(t.r,1)}</b></div>`).join('');
+ pintarVivo();pintarCruce();pintarGrande()}
 function avisar(t){$('aviso').hidden=!t;$('aviso').textContent=t||''}
-const USUARIO=location.hostname.split('.')[0],PROYECTO=location.pathname.split('/')[1];
-const ORIGEN=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${USUARIO}/${PROYECTO}/main/datos.json`:'datos.json';
-async function cargar(){try{const r=await fetch(ORIGEN,{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();const h=(Date.now()-new Date(d.hora))/36e5;
- avisar(h>30?'El bot lleva más de un día sin revisar el precio. Mira la pestaña Actions del proyecto en GitHub.':'');if(!D||d.hora!==D.hora){D=d;mostrar()}}catch{avisar(D?'No se han podido actualizar los datos. Se intentará otra vez en unos minutos.':'Todavía no hay datos. Si el bot se acaba de poner en marcha, recarga la página en unos minutos.')}}
-$('revisar').onclick=async e=>{const b=e.target;b.disabled=true;await cargar();b.disabled=false};
-let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>D&&pintar(),120)});
-cargar();setInterval(cargar,300000);
+async function cargar(){try{const r=await fetch(ORIGEN,{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json(),h=(Date.now()-new Date(d.hora))/36e5;
+ avisar(h>30?'El bot lleva más de un día sin revisar el precio. Mira la pestaña Actions del proyecto en GitHub.':'');if(!D||d.hora!==D.hora){D=d;mostrar()}}
+ catch{avisar(D?'No se han podido actualizar los datos del bot. Se intentará otra vez en unos minutos.':'No se han podido cargar los datos del bot. Revisa tu conexión y recarga la página.')}}
+/* Precio en directo: canal público de Kraken, sin claves */
+let espera=2000,ultimo=0;
+function estadoVivo(si){$('vivo').classList.toggle('si',si);$('vivo').lastChild.textContent=si?'Precio en directo':'Sin precio en directo'}
+function directo(){let ws;try{ws=new WebSocket('wss://ws.kraken.com/v2')}catch{return estadoVivo(false)}
+ ws.onopen=()=>ws.send(JSON.stringify({method:'subscribe',params:{channel:'ticker',symbol:['BTC/EUR']}}));
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.channel!=='ticker'||!m.data||!(m.data[0].last>0))return;espera=2000;estadoVivo(true);
+  const p=m.data[0].last,a=vivo&&vivo.p;vivo={p,c:m.data[0].change_pct};if(!D||Date.now()-ultimo<900&&a)return;ultimo=Date.now();pintarVivo();
+  if(a&&p!==a){const c=$('precio');c.className=p>a?'sube':'baja';setTimeout(()=>c.className='',60)}};
+ ws.onclose=()=>{vivo=null;estadoVivo(false);if(D)pintarVivo();setTimeout(directo,espera);espera=Math.min(espera*2,60000)}}
+$('euros').oninput=e=>{dinero=+e.target.value;pintarGrande()};
+let t,ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth===ancho)return;ancho=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(D){pintarCruce();pintarGrande()}},120)});
+cargar();directo();setInterval(cargar,300000);document.addEventListener('visibilitychange',()=>document.hidden||cargar());
+document.fonts&&document.fonts.ready.then(()=>D&&pintarGrande());
 </script></body></html>
