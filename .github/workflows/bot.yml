@@ -1,0 +1,26 @@
+name: Bot de Bitcoin (dinero ficticio)
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bot
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 publicar.py
+      - name: Guardar la cartera ficticia
+        run: |
+          git config user.name "bot-bitcoin"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos.json cartera_ficticia.json historial_cartera.csv
+          if [ -f operaciones_ficticias.csv ]; then git add operaciones_ficticias.csv; fi
+          git commit -m "Revision automatica" || exit 0
+          git push
