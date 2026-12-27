@@ -12,7 +12,7 @@ main{max-width:1240px;margin:auto;padding:20px max(24px,env(safe-area-inset-left
 h1,h2,p,dl,dd{margin:0}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:4px}
 header{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-bottom:20px}
-header svg{width:30px;height:30px;flex:none}header b{font-size:18px;font-weight:650;margin-right:auto}
+.ir{color:var(--tinta);text-decoration:none;border:1px solid var(--linea);border-radius:8px;padding:6px 13px}.ir:hover{border-color:var(--acento)}header svg{width:30px;height:30px;flex:none}header b{font-size:18px;font-weight:650;margin-right:auto}
 .vivo{display:flex;align-items:center;gap:8px;color:var(--suave);font-size:15px}
 .vivo i{width:8px;height:8px;border-radius:50%;background:var(--suave)}.vivo.si i{background:var(--botclaro)}
 .aviso{background:var(--alza);border-left:3px solid var(--mal);padding:10px 14px;margin-bottom:18px}
@@ -26,7 +26,7 @@ h1{font-size:clamp(36px,6.4vw,84px);font-weight:760;font-stretch:118%;line-heigh
 .senal .frase{grid-column:1/-1;color:var(--suave);font-size:18px;max-width:62ch}
 .frase b{color:var(--tinta);font-weight:650}
 .marco{position:relative}.marco svg{display:block;width:100%;touch-action:pan-y}
-#cruce svg{height:230px}#grande svg{height:400px}
+#cruce svg{height:230px}#grande svg{height:400px}#pgraf svg{height:340px}
 svg text{fill:var(--suave);font:13px Archivo,"Segoe UI",sans-serif}
 .cuentas{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-bottom:44px}
 .cuentas div{padding:4px 28px;border-left:1px solid var(--linea)}.cuentas div:first-child{padding-left:0;border:0}
@@ -34,7 +34,7 @@ svg text{fill:var(--suave);font:13px Archivo,"Segoe UI",sans-serif}
 .cuentas div:first-child dd{font-size:44px;font-weight:700;line-height:1.1}
 .cuentas small{display:block;font-size:15px;font-weight:400;color:var(--suave);letter-spacing:0}
 section.bloque{margin-bottom:48px}
-h2{font-size:26px;font-weight:680;font-stretch:110%;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:19px;font-weight:650;margin:30px 0 6px}h2{font-size:26px;font-weight:680;font-stretch:110%;letter-spacing:-.01em;margin-bottom:12px}
 .barra{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-bottom:14px}
 .grupo{display:flex;background:var(--placa);border-radius:9px;padding:3px}
 .grupo button{border:0;background:none;color:var(--suave);padding:7px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
@@ -59,12 +59,12 @@ th:first-child,td:first-child{text-align:left;padding-left:0}td b{font-weight:65
 details{margin-top:12px;color:var(--suave)}summary{cursor:pointer;width:max-content;max-width:100%}details .rueda{max-height:300px;overflow:auto;color:var(--tinta)}
 footer{border-top:1px solid var(--linea);padding-top:18px;color:var(--suave);font-size:15px}footer a{color:var(--acento)}
 @media(max-width:820px){main{padding:14px 16px 40px}.senal{border-radius:14px}.senal .texto{grid-template-columns:1fr;padding:22px 18px 4px}.precio{text-align:left;grid-row:3}.senal .frase{font-size:16px}
-#cruce svg{height:180px}#grande svg{height:310px}.cuentas{grid-template-columns:1fr 1fr;gap:18px 0}.cuentas div{padding:0 0 0 16px}.cuentas div:first-child{grid-column:1/-1}.cuentas div:nth-child(2){padding:0 12px 0 0;border:0}h2{font-size:23px;line-height:1.2}.dinero{gap:4px 14px}.dinero label{width:100%}.dinero input{flex:1;width:auto}.cuentas dd{font-size:23px}
+#cruce svg{height:180px}#grande svg{height:310px}#pgraf svg{height:290px}.cuentas{grid-template-columns:1fr 1fr;gap:18px 0}.cuentas div{padding:0 0 0 16px}.cuentas div:first-child{grid-column:1/-1}.cuentas div:nth-child(2){padding:0 12px 0 0;border:0}h2{font-size:23px;line-height:1.2}.dinero{gap:4px 14px}.dinero label{width:100%}.dinero input{flex:1;width:auto}.cuentas dd{font-size:23px}
 .grupo{width:100%}.grupo button{flex:1;padding:8px 6px;font-size:15px}.dos{grid-template-columns:1fr;gap:40px}.trade{grid-template-columns:1fr 74px;gap:4px 12px}.trade .via{grid-column:1/-1;grid-row:2}th,td{padding-left:10px}.duelo{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.precio strong{transition:none}}
 [hidden]{display:none!important}
 </style></head><body><main>
-<header><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8C11 8 17 24 28 24" fill="none" stroke="#3987e5" stroke-width="3.4" stroke-linecap="round"/><path d="M2 23C11 23 17 6 28 6" fill="none" stroke="#d98a00" stroke-width="3.4" stroke-linecap="round"/></svg><b>Bot de Bitcoin</b>
+<header><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8C11 8 17 24 28 24" fill="none" stroke="#3987e5" stroke-width="3.4" stroke-linecap="round"/><path d="M2 23C11 23 17 6 28 6" fill="none" stroke="#d98a00" stroke-width="3.4" stroke-linecap="round"/></svg><b>Bot de Bitcoin</b><a class="ir" href="practica.html">Practicar con gráficas</a>
 <span class="vivo" id="vivo"><i></i><span>Conectando…</span></span></header>
 <div class="aviso" id="aviso" role="status" hidden></div>
 <div id="todo" hidden>
@@ -74,11 +74,16 @@ footer{border-top:1px solid var(--linea);padding-top:18px;color:var(--suave);fon
 <div id="sim"><div class="dinero"><label for="euros">Si hubieras empezado con</label><input type="range" id="euros" min="100" max="10000" step="100" value="1000"><output id="eurosv" for="euros"></output></div></div>
 <div class="leyenda" id="leyenda"></div><div class="marco" id="grande"></div><div id="resumen"></div>
 <details id="detalle"><summary>Ver los datos en una tabla</summary><div class="rueda" id="tabla"></div></details></section>
+<section class="bloque" id="pal" hidden><h2>¿Y con apalancamiento?</h2><p class="nota" style="margin-bottom:14px">Apalancarse es mover más dinero del que pones. Multiplica lo que ganas y también lo que pierdes. Prueba con precios reales de Bitcoin.</p>
+<div class="barra"><div class="grupo" id="pmodo" role="group" aria-label="Estrategia"></div><div class="grupo" id="pmult" role="group" aria-label="Apalancamiento"></div></div>
+<div class="leyenda" id="pley"></div><div class="marco" id="pgraf"></div><div id="pres"></div>
+<h3>Si hubieras comprado un día cualquiera</h3><p class="nota" id="pnota"></p><div class="trades" id="pbar"></div></section>
 <div class="dos"><section class="bloque"><h2>Cada compra de la simulación</h2><p class="nota" id="tnota"></p><div class="trades" id="trades"></div></section>
 <div><section class="bloque"><h2>Operaciones del bot</h2><div id="ops"></div></section>
 <section class="bloque"><h2>Cómo decide</h2><p class="nota" id="regla"></p></section></div></div>
 <footer><p>Dinero ficticio y precios reales de Kraken. Es un proyecto para aprender, no una recomendación de inversión. <a id="codigo" href="#">Ver el código</a></p></footer>
 </div></main>
+<script src="palanca.js"></script>
 <script>
 const $=id=>document.getElementById(id),NF=(d,o={})=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always',...o});
 const eur=(n,d=2)=>NF(d,{style:'currency',currency:'EUR'}).format(n);
@@ -167,11 +172,32 @@ function mostrar(){$('todo').hidden=false;T=operaciones(D);const s=D.corta/D.lar
  const g=T.filter(t=>t.r>0).length,mx=Math.max(0,...T.map(t=>t.r)),mn=Math.min(0,...T.map(t=>t.r)),an=mx-mn||1,cero=-mn/an*100;
  $('tnota').textContent=T.length?`${g} de ${T.length} acabaron en positivo. Una regla así suele fallar a menudo y depende de unas pocas subidas grandes.`:'La regla no compró en este periodo.';
  $('trades').innerHTML=T.slice().reverse().map(t=>`<div class="trade"><time>${dia(t.de,{day:'numeric',month:'short',year:'2-digit'})} – ${t.hasta?dia(t.hasta,{day:'numeric',month:'short',year:'2-digit'}):'ahora'}</time><div class="via" style="--cero:${cero}%"><i style="left:${t.r<0?cero+t.r/an*100:cero}%;width:${Math.abs(t.r)/an*100}%;background:${t.r<0?'var(--mal)':'var(--bot)'}"></i></div><b class="${tono(t.r)}">${pct(t.r,1)}</b></div>`).join('');
- pintarVivo();pintarCruce();pintarGrande()}
+ pintarVivo();pintarCruce();pintarGrande();pintarPal()}
 function avisar(t){$('aviso').hidden=!t;$('aviso').textContent=t||''}
 async function cargar(){try{const r=await fetch(ORIGEN,{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json(),h=(Date.now()-new Date(d.hora))/36e5;
  avisar(h>30?'El bot lleva más de un día sin revisar el precio. Mira la pestaña Actions del proyecto en GitHub.':'');if(!D||d.hora!==D.hora){D=d;mostrar()}}
  catch{avisar(D?'No se han podido actualizar los datos del bot. Se intentará otra vez en unos minutos.':'No se han podido cargar los datos del bot. Revisa tu conexión y recarga la página.')}}
+/* Apalancamiento */
+let V=null,pm='regla',px=5;const MODOS={regla:'Con la regla del bot',siempre:'Comprar y no tocar'},MULT={2:'x2',3:'x3',5:'x5',10:'x10'};
+async function cargarVelas(){try{const r=await fetch(ORIGEN.replace('datos.json','velas.json'),{cache:'no-cache'});if(!r.ok)throw 0;V=(await r.json()).series.find(s=>s.moneda==='Bitcoin'&&s.minutos===1440).velas;if(D)pintarPal()}catch{}}
+function pintarPal(){if(!V||!D)return;const idx=new Map(D.dias.map(x=>[x.f,x])),v=V.filter(k=>idx.has(new Date(k[0]*1000).toISOString().slice(0,10)));if(v.length<100)return;$('pal').hidden=false;
+ const f=v.map(k=>new Date(k[0]*1000).toISOString().slice(0,10)),dn=pm==='regla'?f.map(x=>idx.get(x).dentro):null,uno=palanca(v,1,dinero,dn),mas=palanca(v,px,dinero,dn);
+ botones('pmodo',MODOS,pm,k=>{pm=k;pintarPal()});botones('pmult',MULT,px,k=>{px=+k;pintarPal()});
+ const s=[[uno.curva,'Sin apalancar','var(--fijo)'],[mas.curva,'Con x'+px,'var(--corta)']],C=$('pgraf'),n=v.length,W=C.clientWidth,mov=W<600,H=innerWidth<=820?290:340,m={i:mov?74:78,d:14,a:14,b:30},hi=Math.max(...s.flatMap(x=>x[0]))*1.06,X=i=>m.i+i*(W-m.i-m.d)/(n-1),Y=y=>m.a+(hi-y)*(H-m.a-m.b)/hi;
+ const br=hi/4,q=10**Math.floor(Math.log10(br)),paso=[1,2,2.5,5,10].map(k=>k*q).find(k=>k>=br-1e-9);let g='';
+ for(let y=0;y<=hi;y+=paso)g+=`<line x1="${m.i}" x2="${W-m.d}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--linea)"/><text x="${m.i-10}" y="${Y(y)+4}" text-anchor="end">${eur(y,0)}</text>`;
+ const k=mov?3:6;for(let j=0;j<k;j++){const i=Math.round(j*(n-1)/(k-1));g+=`<text x="${X(i)}" y="${H-8}" text-anchor="${j?j===k-1?'end':'middle':'start'}">${dia(f[i],{month:'short',year:'numeric'})}</text>`}
+ g+=`<line x1="${m.i}" x2="${W-m.d}" y1="${Y(dinero)}" y2="${Y(dinero)}" stroke="var(--suave)" stroke-dasharray="4 5"/>`;
+ for(const x of s)g+=`<path d="${camino(x[0].map((y,i)=>[X(i),Y(y)]))}" fill="none" stroke="${x[2]}" stroke-width="2.2" stroke-linejoin="round"/>`;
+ for(const i of mas.cierres){const x=X(i),y=Y(mas.curva[i]);g+=`<path d="M${x-6} ${y-6}l12 12m0-12l-12 12" stroke="var(--fondo)" stroke-width="6"/><path d="M${x-6} ${y-6}l12 12m0-12l-12 12" stroke="var(--mal)" stroke-width="3" stroke-linecap="round"/>`}
+ C.innerHTML=`<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Dinero con y sin apalancamiento">${g}<g class="cur"></g></svg><div class="globo" hidden></div>`;
+ cursor(C,n,X,(i,x)=>({marca:`<line x1="${x}" x2="${x}" y1="${m.a}" y2="${H-m.b}" stroke="var(--suave)"/>`+s.map(z=>`<circle cx="${x}" cy="${Y(z[0][i])}" r="4.5" fill="${z[2]}" stroke="var(--fondo)" stroke-width="2"/>`).join(''),texto:`<b>${dia(f[i])}</b>`+s.map(z=>`<div><span><i style="background:${z[2]}"></i>${z[1]}</span>${eur(z[0][i])}</div>`).join('')}));
+ $('pley').innerHTML=s.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')+'<span><b class="mal">✕</b> Cierre forzoso</span>';
+ const u=uno.curva[n-1],w=mas.curva[n-1],fi=(t,a,b)=>`<tr><td>${t}</td><td>${a}</td><td>${b}</td></tr>`,rr=z=>`<span class="${tono(z)}">${pct(z,1)}</span>`;
+ $('pres').innerHTML=`<table class="duelo"><tr><th></th><th>Sin apalancar</th><th>Con x${px}</th></tr>${fi('Empezando con '+eur(dinero,0),`<b>${eur(u)}</b>`,`<b>${eur(w)}</b>`)}${fi('Resultado',rr(u/dinero-1),rr(w/dinero-1))}${fi('Peor caída',pct(caida([dinero,...uno.curva]),1),pct(caida([dinero,...mas.curva]),1))}${fi('Cierres forzosos','0',mas.cierres.length)}</table><p class="nota">Del ${dia(f[0])} al ${dia(f[n-1])}. Supone un 0,45 % de comisión sobre todo lo que mueves, un 8 % anual por el dinero prestado y que te cierran al perder la mitad de lo puesto. Los productos reales pueden costar más o cerrarse de otra forma.</p>`;
+ const R=[1,2,3,5,10].map(L=>[L,L===1?0:riesgo(v,L,30)]);
+ $('pnota').textContent='Porcentaje de días en los que una compra de Bitcoin habría perdido la mitad de lo puesto, y se habría cerrado a la fuerza, en menos de 30 días.';
+ $('pbar').innerHTML=R.slice(1).map(([L,z])=>`<div class="trade"><time>Con x${L}</time><div class="via" style="--cero:0%"><i style="left:0;width:${z*100}%;background:var(--mal)"></i></div><b>${NF(0).format(z*100)} %</b></div>`).join('')}
 /* Precio en directo: canal público de Kraken, sin claves */
 let espera=2000,ultimo=0;
 function estadoVivo(si){$('vivo').classList.toggle('si',si);$('vivo').lastChild.textContent=si?'Precio en directo':'Sin precio en directo'}
@@ -181,8 +207,8 @@ function directo(){let ws;try{ws=new WebSocket('wss://ws.kraken.com/v2')}catch{r
   const p=m.data[0].last,a=vivo&&vivo.p;vivo={p,c:m.data[0].change_pct};if(!D||Date.now()-ultimo<900&&a)return;ultimo=Date.now();pintarVivo();
   if(a&&p!==a){const c=$('precio');c.className=p>a?'sube':'baja';setTimeout(()=>c.className='',60)}};
  ws.onclose=()=>{vivo=null;estadoVivo(false);if(D)pintarVivo();setTimeout(directo,espera);espera=Math.min(espera*2,60000)}}
-$('euros').oninput=e=>{dinero=+e.target.value;pintarGrande()};
-let t,ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth===ancho)return;ancho=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(D){pintarCruce();pintarGrande()}},120)});
-cargar();directo();setInterval(cargar,300000);document.addEventListener('visibilitychange',()=>document.hidden||cargar());
+$('euros').oninput=e=>{dinero=+e.target.value;pintarGrande();pintarPal()};
+let t,ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth===ancho)return;ancho=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(D){pintarCruce();pintarGrande();pintarPal()}},120)});
+cargar();cargarVelas();directo();setInterval(cargar,300000);document.addEventListener('visibilitychange',()=>document.hidden||cargar());
 document.fonts&&document.fonts.ready.then(()=>D&&pintarGrande());
 </script></body></html>
